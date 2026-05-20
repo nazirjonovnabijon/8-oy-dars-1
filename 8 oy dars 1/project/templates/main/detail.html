@@ -1,0 +1,172 @@
+{% extends 'base.html' %}
+
+{% block main %}
+<style>
+    .profile-card {
+        border: none;
+        border-radius: 20px;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        padding: 40px 20px;
+        text-align: center;
+        color: white;
+    }
+
+    .avatar {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: white;
+        font-weight: bold;
+        margin: 0 auto 15px;
+        border: 3px solid rgba(255,255,255,0.4);
+    }
+
+    .profile-name { 
+        font-size: 1.6rem;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    .course-badge {
+        background: rgba(255,255,255,0.2);
+        color: white;
+        padding: 5px 16px;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        border: 1px solid rgba(255,255,255,0.3);
+    }
+
+    .info-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 0;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .info-item:last-child {
+        border-bottom: none;
+    }
+
+    .info-label {
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+    .info-value {
+        font-weight: 600;
+        color: #333;
+    }
+
+    .btn-back {
+        border: 2px solid #667eea;
+        color: #667eea;
+        border-radius: 20px;
+        padding: 8px 24px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: all 0.2s;
+        display: inline-block;
+    }
+
+    .btn-back:hover {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border-color: transparent;
+    }
+
+    .sidebar-header {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 12px 16px;
+        border-radius: 8px 8px 0 0;
+        font-weight: 600;
+    }
+
+    .course-link {
+        display: block;
+        padding: 10px 16px;
+        color: #444;
+        text-decoration: none;
+        border-bottom: 1px solid #f0f0f0;
+        transition: all 0.2s;
+    }
+
+    .course-link:hover {
+        background: #f0f0ff;
+        color: #667eea;
+        padding-left: 22px;
+    }
+</style>
+
+<div class="d-flex gap-4 mt-4">
+
+    <!-- Sidebar -->
+    <div class="col-3">
+        <div class="card border-0 shadow-sm">
+            <div class="sidebar-header">📚 Courses</div>
+            <div>
+                <a href="{% url 'all_students' %}" class="course-link fw-bold">🏠 All Students</a>
+                {% for course in courses %}
+                <a href="{% url 'students_by_course' course.id %}" class="course-link">
+                    {{ course.name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="col-8">
+
+        <a href="{% url 'all_students' %}" class="btn-back mb-4 d-inline-block">← Back</a>
+
+        <div class="profile-card card">
+
+            <div class="profile-header">
+                <div class="avatar">{{ student.full_name|first }}</div>
+                <h2 class="profile-name">{{ student.full_name }}</h2>
+                <span class="course-badge">{{ student.course }}</span>
+            </div>
+
+            <div class="card-body px-4 py-3">
+
+                <div class="info-item">
+                    <span class="info-label">🏫 Study Center</span>
+                    <span class="info-value">{{ student.study_center }}</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">🎂 Age</span>
+                    <span class="info-value">{{ student.age }} years old</span>
+                </div>
+
+                <div class="info-item">
+                    <span class="info-label">📚 Course</span>
+                    <span class="info-value">{{ student.course }}</span>
+                </div>
+
+                <div class="info-item">
+                    <a href="{% url 'update_student' student.pk%}" class="btn btn-success">
+                        O'zgartirish
+                    </a>
+                </div>
+                
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock main %}
